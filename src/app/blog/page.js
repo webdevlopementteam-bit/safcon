@@ -34,8 +34,8 @@ export default function BlogPage() {
                 {post.title}
               </Link>
             </h2>
-            <Link href={`/blog/${post.slug}`} className="relative -mx-[30px] block aspect-[4/3] overflow-hidden">
-              <Image src={post.image} alt={post.title} fill sizes="(max-width: 690px) 90vw, 400px" className="object-cover" />
+            <Link href={`/blog/${post.slug}`} className="relative -mx-[30px] block aspect-video overflow-hidden bg-white">
+              <Image src={post.image} alt={post.title} fill sizes="(max-width: 690px) 90vw, 400px" className="object-contain" />
             </Link>
             <p className="line-clamp-4">{post.excerpt}</p>
             <ul className={`${meta} mt-auto gap-0 border-t border-border pt-5`}>

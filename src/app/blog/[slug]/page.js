@@ -4,7 +4,7 @@ import Icon from "@/components/Icon";
 import posts from "@/data/blog";
 import { prose } from "@/lib/prose";
 import JsonLd from "@/components/JsonLd";
-import { blogPostingSchema, breadcrumbSchema, extractFaqs, faqSchema } from "@/lib/schema";
+import { blogPostPageSchema } from "@/lib/schema";
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
@@ -23,16 +23,7 @@ export default async function BlogPostPage({ params }) {
 
   return (
     <article className="py-[60px]">
-      <JsonLd
-        data={[
-          blogPostingSchema(post),
-          breadcrumbSchema([
-            { name: "Blog", path: "/blog" },
-            { name: post.title, path: `/blog/${post.slug}` },
-          ]),
-          faqSchema(extractFaqs(post.content)),
-        ]}
-      />
+      <JsonLd data={blogPostPageSchema(post)} />
       <header className="mx-auto w-[90vw] max-w-[750px] text-center">
         <h1 className="font-heading text-[30px] leading-[1.5] font-bold text-heading">{post.title}</h1>
         <ul className="mt-5 flex flex-wrap items-center justify-center text-[12px] leading-[1.3] font-semibold uppercase">

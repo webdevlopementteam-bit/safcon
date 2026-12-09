@@ -203,8 +203,20 @@ export function productListSchema(products) {
   };
 }
 
+const withoutContext = ({ "@context": _, ...rest }) => rest;
+
+const parseIsoDate = (value) => {
+  if (!value) return undefined;
+  const date = new Date(`${value} 00:00:00 GMT+0530`);
+  return Number.isNaN(date.getTime()) ? undefined : date.toISOString();
+};
+
+const countWords = (html = "") => {
+  const text = stripHtml(html);
+  return text ? text.split(/\s+/).length : undefined;
+};
+
 export function blogPostingSchema(post) {
-  const date = new Date(`${post.date} 00:00:00 GMT+0530`);
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -213,11 +225,99 @@ export function blogPostingSchema(post) {
     image: [abs(post.image)],
     url: abs(`/blog/${post.slug}`),
     mainEntityOfPage: abs(`/blog/${post.slug}`),
-    datePublished: Number.isNaN(date.getTime()) ? undefined : date.toISOString(),
+    datePublished: parseIsoDate(post.date),
+    dateModified: parseIsoDate(post.modifiedDate || post.date),
     author: { "@type": "Organization", name: post.author, url: abs("/") },
     publisher: { "@id": ORG_ID },
     // optional per-post extras (keywords, about, articleSection, inLanguage, description…)
     ...post.schema,
+  };
+}
+
+export function blogPostPageSchema(post) {
+  const path = `/blog/${post.slug}`;
+  const pageUrl = abs(path);
+  const imageUrl = abs(post.image);
+  const imageId = `${pageUrl}#primaryimage`;
+  const webPageId = `${pageUrl}#webpage`;
+  const articleId = `${pageUrl}#article`;
+  const breadcrumbId = `${pageUrl}#breadcrumb`;
+  const datePublished = parseIsoDate(post.date);
+  const dateModified = parseIsoDate(post.modifiedDate || post.date);
+  const faqs = faqSchema(extractFaqs(post.content));
+
+  const graph = [
+    withoutContext(organizationSchema()),
+    withoutContext(localBusinessSchema()),
+    withoutContext(websiteSchema()),
+    {
+      "@type": "ImageObject",
+      "@id": imageId,
+      url: imageUrl,
+      contentUrl: imageUrl,
+      ...(post.imageWidth && { width: post.imageWidth }),
+      ...(post.imageHeight && { height: post.imageHeight }),
+      caption: post.imageCaption || post.title,
+    },
+    {
+      ...withoutContext(
+        breadcrumbSchema([
+          { name: "Blog", path: "/blog" },
+          { name: post.title, path },
+        ])
+      ),
+      "@id": breadcrumbId,
+    },
+    {
+      "@type": "WebPage",
+      "@id": webPageId,
+      url: pageUrl,
+      name: post.seo?.title || post.title,
+      description: post.seo?.description || post.excerpt,
+      inLanguage: post.schema?.inLanguage || "en-IN",
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      about: { "@id": ORG_ID },
+      primaryImageOfPage: { "@id": imageId },
+      image: { "@id": imageId },
+      thumbnailUrl: imageUrl,
+      datePublished,
+      dateModified,
+      breadcrumb: { "@id": breadcrumbId },
+      mainEntity: { "@id": articleId },
+      potentialAction: [{ "@type": "ReadAction", target: [pageUrl] }],
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": articleId,
+      isPartOf: { "@id": webPageId },
+      mainEntityOfPage: { "@id": webPageId },
+      headline: post.title,
+      description: post.seo?.description || post.excerpt,
+      image: { "@id": imageId },
+      thumbnailUrl: imageUrl,
+      url: pageUrl,
+      datePublished,
+      dateModified,
+      author: { "@id": ORG_ID },
+      publisher: { "@id": ORG_ID },
+      inLanguage: "en-IN",
+      wordCount: countWords(post.content),
+      ...post.schema,
+    },
+    ...(faqs
+      ? [
+          {
+            ...withoutContext(faqs),
+            "@id": `${pageUrl}#faq`,
+            isPartOf: { "@id": webPageId },
+          },
+        ]
+      : []),
+  ];
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": graph,
   };
 }
 
