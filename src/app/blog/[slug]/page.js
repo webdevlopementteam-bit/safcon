@@ -17,6 +17,11 @@ export async function generateMetadata({ params }) {
   return post ? { ...post.seo, alternates: { canonical: `/blog/${slug}` } } : {};
 }
 
+// Allowed to block on navigation: every slug is prerendered by generateStaticParams, so
+// pages ship as complete HTML (best for SEO). Without this, Cache Components' dev-only
+// instant-navigation check flags the `await params` below (instant-shell-url-data).
+export const instant = false;
+
 export default async function BlogPostPage({ params }) {
   const { slug } = await params;
   const post = posts.find((p) => p.slug === slug);

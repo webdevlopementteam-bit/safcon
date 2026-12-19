@@ -9,10 +9,31 @@ const SHOWN_KEY = "safcon-enquiry-popup-shown";
 const DELAY_MS = 5000;
 const CLOSE_AFTER_SUBMIT_MS = 2000; // keep the thank-you message visible briefly, then close
 
+export const OPEN_ENQUIRY_EVENT = "safcon:open-enquiry";
+
+// Opens the popup from anywhere (e.g. a product's "Get Quote" button), optionally for a product.
+export function openEnquiry(product) {
+  window.dispatchEvent(new CustomEvent(OPEN_ENQUIRY_EVENT, { detail: { product } }));
+}
+
 // Enquiry popup shown 5s after landing on any page, once per browser tab
 // (sessionStorage is per-tab, so a new tab/window shows it again).
+// Also opens on demand via openEnquiry().
 export default function EnquiryPopup() {
   const [open, setOpen] = useState(false);
+  const [product, setProduct] = useState(null);
+
+  useEffect(() => {
+    const onOpen = (e) => {
+      setProduct(e.detail?.product || null);
+      setOpen(true);
+      try {
+        sessionStorage.setItem(SHOWN_KEY, "1"); // don't auto-open again later in this tab
+      } catch {}
+    };
+    window.addEventListener(OPEN_ENQUIRY_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_ENQUIRY_EVENT, onOpen);
+  }, []);
 
   useEffect(() => {
     try {
@@ -73,11 +94,21 @@ export default function EnquiryPopup() {
 
         <div className="w-full p-5 md:p-[30px]">
           <h2 id="enquiry-popup-title" className="font-heading text-[25px] leading-none font-semibold text-heading md:text-[35px]">
-            GET IN TOUCH
+            {product ? "GET A QUOTE" : "GET IN TOUCH"}
           </h2>
-          <p className="mt-2.5 text-[15px]">Share your requirement and our team will get back to you with the right machine and a free quote.</p>
+          <p className="mt-2.5 text-[15px]">
+            {product ? (
+              <>
+                Get a free quote for <strong className="font-semibold text-heading">{product}</strong>. Share your details and our team will get back to you shortly.
+              </>
+            ) : (
+              "Share your requirement and our team will get back to you with the right machine and a free quote."
+            )}
+          </p>
           <EnquiryForm
-            source="Popup"
+            key={product || "general"}
+            source={product ? `Get Quote: ${product}` : "Popup"}
+            defaultMessage={product ? `I would like a quote for ${product}.` : undefined}
             spacing="pt-5"
             textareaHeight="h-[90px]"
             onSuccess={() => setTimeout(() => setOpen(false), CLOSE_AFTER_SUBMIT_MS)}

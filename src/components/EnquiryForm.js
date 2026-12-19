@@ -19,6 +19,7 @@ export default function EnquiryForm({
   textareaHeight = "h-[120px]",
   button = "theme",
   source = "Website",
+  defaultMessage,
   onSuccess,
 }) {
   const [status, setStatus] = useState("idle");
@@ -80,6 +81,7 @@ export default function EnquiryForm({
       <div className={spacing}>
         <textarea
           name="message"
+          defaultValue={defaultMessage}
           placeholder="Message"
           aria-label="Message"
           className={`${input} ${textareaHeight} max-w-full resize-y py-[10px]`}

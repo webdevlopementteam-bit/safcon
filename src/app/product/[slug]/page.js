@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import ProductTabs from "@/components/ProductTabs";
+import ProductCta from "@/components/ProductCta";
 import products from "@/data/products";
 import { prose } from "@/lib/prose";
 import JsonLd from "@/components/JsonLd";
@@ -21,6 +22,11 @@ export async function generateMetadata({ params }) {
   const page = products.find((p) => p.slug === slug) || productLandingPages.find((p) => p.slug === slug);
   return page ? { ...page.seo, alternates: { canonical: `/product/${slug}` } } : {};
 }
+
+// Allowed to block on navigation: every slug is prerendered by generateStaticParams, so
+// pages ship as complete HTML (best for SEO). Without this, Cache Components' dev-only
+// instant-navigation check flags the `await params` below (instant-shell-url-data).
+export const instant = false;
 
 export default async function ProductPage({ params }) {
   const { slug } = await params;
@@ -43,12 +49,18 @@ export default async function ProductPage({ params }) {
       />
       <div className="mx-auto flex w-[90vw] max-w-[1290px] flex-col gap-10 min-[1000px]:flex-row">
         {/* gallery: 40% wide, sticks while a long spec table scrolls past (original "sticky-gallery") */}
-        <div className="relative aspect-square w-full shrink-0 min-[1000px]:sticky min-[1000px]:top-[50px] min-[1000px]:w-[calc(40%-16px)] min-[1000px]:self-start">
-          <Image src={product.image} alt={product.title} fill priority sizes="(max-width: 999px) 90vw, 500px" className="object-cover" />
+        <div className="w-full shrink-0 min-[1000px]:sticky min-[1000px]:top-[50px] min-[1000px]:w-[calc(40%-16px)] min-[1000px]:self-start">
+          {/* fill images need a relative parent, so the sticky wrapper holds a separate relative box */}
+          <div className="relative aspect-square w-full">
+            <Image src={product.image} alt={product.title} fill priority sizes="(max-width: 999px) 90vw, 500px" className="object-cover" />
+          </div>
         </div>
         <div className="min-w-0 flex-1">
-          <h1 className="font-heading text-[30px] leading-[1.5] font-semibold text-brand">{product.title}</h1>
+          <h1 className="font-heading text-[30px] leading-[1.5] font-semibold text-brand">{product.h1 || product.title}</h1>
           <div className={`mt-2.5 ${prose}`} dangerouslySetInnerHTML={{ __html: product.short }} />
+          <div className="mt-8">
+            <ProductCta product={product.title} path={`/product/${product.slug}`} />
+          </div>
           <div className="mt-[60px] border-t border-border" />
         </div>
       </div>
