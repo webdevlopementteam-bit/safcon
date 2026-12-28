@@ -30,7 +30,8 @@ function CheckList({ items }) {
 }
 
 // "Welcome to Safcon" block shared by the home and about pages.
-export default function AboutIntro({ showButton = false }) {
+// The main line is the page's H1 on the home page; pages with their own H1 pass headingAs="h2".
+export default function AboutIntro({ showButton = false, headingAs: Heading = "h1" }) {
   return (
     <section className="p-2.5 md:px-[100px] md:pt-[50px] md:pb-0">
       <div className="flex flex-wrap md:p-2.5">
@@ -53,12 +54,12 @@ export default function AboutIntro({ showButton = false }) {
         </div>
 
         <div className="w-full pt-5 md:p-2.5 lg:w-1/2">
-          <h1 className="font-heading text-[18px] leading-none font-medium text-brand md:text-[22px]">
+          <p className="font-heading text-[18px] leading-none font-medium text-brand md:text-[22px]">
             WELCOME TO SAFCON FOOD MACHINES PVT. LTD.
-          </h1>
-          <h2 className="mt-2.5 font-heading text-[25px] leading-[1.3em] font-semibold text-black md:text-[38px] md:leading-none">
-            We Deliver Excellence in <span className="text-brand">Industrial Safety &amp; Infrastructure</span> Solutions
-          </h2>
+          </p>
+          <Heading className="mt-2.5 font-heading text-[25px] leading-[1.3em] font-semibold text-black md:text-[38px] md:leading-[1.15]">
+            Food Processing &amp; <span className="text-brand">Pasta Making Machine</span> Manufacturer in India
+          </Heading>
           <p className="mt-2.5 font-arial">
             <Link href="/contact-us" className="text-brand transition-colors hover:text-brand-light">
               <strong>Safcon Food Machines Pvt. Ltd.</strong>

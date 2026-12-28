@@ -3,6 +3,7 @@ import Icon from "@/components/Icon";
 import SocialIcons from "@/components/SocialIcons";
 import EnquiryForm from "@/components/EnquiryForm";
 import { contact } from "@/data/site";
+import products from "@/data/products";
 import { mapSrc } from "@/data/content";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbSchema, localBusinessSchema, webPageSchema } from "@/lib/schema";
@@ -13,11 +14,16 @@ export const metadata = {
   description: "Get in touch with Safcon Food Machines Pvt. Ltd., A-66, Sector 8, Noida — pasta plant and food processing machinery manufacturer.",
 };
 
+const whatsappHref = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent("Hi Safcon, I would like to enquire about your machines.")}`;
+
 const boxes = [
-  { icon: "envelope", title: "EMAIL", text: contact.email },
+  { icon: "envelope", title: "EMAIL", text: contact.email, href: `mailto:${contact.email}` },
   { icon: "map-marker-alt", title: "ADDRESS", text: contact.address },
-  { icon: "mobile-alt", title: "MOBILE", text: contact.phone },
+  { icon: "mobile-alt", title: "MOBILE", text: contact.phone, href: `tel:${contact.phone.replace(/[^+\d]/g, "")}` },
 ];
+
+// "Required Machine" dropdown: every product name, alphabetically
+const machineOptions = [...new Set(products.map((p) => p.title))].sort((a, b) => a.localeCompare(b));
 
 export default function ContactPage() {
   return (
@@ -29,7 +35,7 @@ export default function ContactPage() {
           breadcrumbSchema([{ name: "Contact Us", path: "/contact-us" }]),
         ]}
       />
-      <PageBanner title="CONTACT US" crumb="Contact Us" />
+      <PageBanner as="h1" title="CONTACT US" crumb="Contact Us" />
 
       <section className="bg-white lg:px-[70px] lg:pb-[70px]">
         <div className="flex flex-wrap md:p-5 lg:px-0 lg:pt-[70px] lg:pb-0">
@@ -45,10 +51,30 @@ export default function ContactPage() {
                   </span>
                   <div>
                     <h3 className="mb-px font-heading text-[18px] leading-[1.5] font-semibold text-white md:text-[20px]">{b.title}</h3>
-                    <p className="text-[16px] break-words text-white md:text-[18px]">{b.text}</p>
+                    {b.href ? (
+                      <a href={b.href} className="text-[16px] break-words text-white underline-offset-4 hover:underline md:text-[18px]">
+                        {b.text}
+                      </a>
+                    ) : (
+                      <p className="text-[16px] break-words text-white md:text-[18px]">{b.text}</p>
+                    )}
                   </div>
                 </div>
               ))}
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener"
+                className="flex flex-col items-center gap-[15px] rounded-[10px] bg-[#25D366] p-[25px] text-center text-white transition-colors hover:bg-[#1da851] md:flex-row md:p-[15px] md:text-start"
+              >
+                <span className="flex shrink-0 items-center justify-center rounded-[10%] bg-white p-[0.5em] text-[22px] text-[#25D366] md:text-[25px]">
+                  <Icon name="whatsapp" className="h-[1em] w-[1em]" />
+                </span>
+                <span>
+                  <span className="mb-px block font-heading text-[18px] leading-[1.5] font-semibold md:text-[20px]">WHATSAPP ENQUIRY</span>
+                  <span className="block text-[16px] md:text-[18px]">Chat with us on {contact.phone}</span>
+                </span>
+              </a>
               <div className="py-[15px]">
                 <div className="w-1/2 border-t border-[#B7B7B7]" />
               </div>
@@ -58,7 +84,14 @@ export default function ContactPage() {
           </div>
           <div className="w-full bg-white p-5 lg:w-[65%] lg:py-10 lg:pr-[70px] lg:pl-0">
             <div className="-mt-[15px]">
-              <EnquiryForm spacing="pt-10" textareaHeight="h-[125px]" button="blue" source="Contact Us page" />
+              <EnquiryForm
+                detailed
+                machineOptions={machineOptions}
+                spacing="pt-6"
+                textareaHeight="h-[125px]"
+                button="blue"
+                source="Contact Us page"
+              />
             </div>
           </div>
         </div>

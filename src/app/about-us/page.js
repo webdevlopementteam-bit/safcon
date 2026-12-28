@@ -7,7 +7,8 @@ export const metadata = {
   alternates: { canonical: "/about-us" },
   title: "About us - Safcon Food Machines Pvt Ltd",
   description:
-    "Safcon Food Machines Pvt. Ltd. is a trusted name in delivering high-performance. We Deliver Excellence in Food Processing & Pasta Manufacturing Solutions.",
+    "Learn about Safcon Food Machines, a manufacturer of pasta making machines, pasta plants, static dryers and industrial food processing equipment in India.",
+  keywords: ["About Safcon Food Machines"],
 };
 
 const cardHeading = "font-heading text-[20px] leading-none font-bold text-heading md:text-[25px]";
@@ -24,8 +25,8 @@ export default function AboutPage() {
           breadcrumbSchema([{ name: "About Us", path: "/about-us" }]),
         ]}
       />
-      <PageBanner title="ABOUT US" crumb="About Us" />
-      <AboutIntro />
+      <PageBanner as="h1" title="ABOUT US" crumb="About Us" />
+      <AboutIntro headingAs="h2" />
 
       <section className="-mt-5 px-2.5 pb-2.5 md:mt-0 md:px-5 md:pb-5 lg:px-[120px] lg:pb-[50px]">
         <div className="p-2.5">

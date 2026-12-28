@@ -5,7 +5,7 @@ import Carousel from "@/components/Carousel";
 import ButtonLink from "@/components/ButtonLink";
 import EnquiryForm from "@/components/EnquiryForm";
 import Faq from "@/components/Faq";
-import { faqs } from "@/data/content";
+import { faqs, faqsTitle } from "@/data/content";
 import JsonLd from "@/components/JsonLd";
 import { faqSchema, localBusinessSchema, organizationSchema, websiteSchema } from "@/lib/schema";
 
@@ -13,7 +13,7 @@ export const metadata = {
   alternates: { canonical: "/" },
   title: "Safcon Food Machines Pvt. Ltd. | Pasta Machines Manufacturer",
   description:
-    "Safcon Food Machines Pvt. Ltd. – Pasta making machine manufacturer in Delhi NCR. Get automatic pasta plants, static dryers & snack machines. Contact us now!",
+    "Safcon Food Machines Pvt. Ltd. – Pasta making machine manufacturer in Noida, India. Get automatic pasta plants, static dryers & snack machines. Contact us now!",
   keywords: [
     "Safcon Food Machines",
     "Pasta Machines Manufacturer",
@@ -58,38 +58,43 @@ const industries = [
 
 const services = [
   {
-    title: "Industrial Safety Systems",
-    text: "We deliver high-quality safety systems designed to ensure workplace protection and compliance with industry standards.",
+    title: "Complete Pasta Manufacturing Solutions",
+    text: "Safcon Food Machines provides machinery solutions for commercial and industrial pasta production. Our equipment supports different production requirements, including dough preparation, pasta shaping, processing and drying.",
   },
   {
-    title: "Engineering & Fabrication",
-    text: "Precision-engineered fabrication solutions built for strength, durability, and performance.",
+    title: "Pasta Plant Manufacturing",
+    text: "We offer pasta plant solutions designed for different production capacities. These plants can be configured according to the required pasta types, production volume and operational requirements.",
   },
   {
-    title: "Customized Project Solutions",
-    text: "Tailor-made industrial solutions developed to meet specific client requirements efficiently.",
+    title: "Industrial Food Processing Equipment",
+    text: "Our food processing equipment supports various manufacturing applications. We provide machinery such as mixers, conveyors, roasters and other processing equipment for different food production needs.",
   },
   {
-    title: "Maintenance & Support",
-    text: "Reliable maintenance and technical support to ensure smooth and uninterrupted operations.",
+    title: "Customized Machinery Solutions",
+    text: "Every food processing business has different production requirements. We provide machinery configurations based on product type, production capacity, automation level and available manufacturing space.",
+  },
+  {
+    title: "Technical Assistance & After-Sales Support",
+    text: "We provide technical assistance to help customers with machinery selection, installation requirements and operational guidance. Our team supports customers throughout their machinery purchasing and implementation process.",
   },
 ];
 
+// client logos, alt = brand shown in the logo
 const clientLogos = [
-  "gallery_69328_20230516140508-small.jpg",
-  "gallery_69335_20230516140536-small.jpg",
-  "gallery_69337_20230516140543-small.jpg",
-  "gallery_69338_20230516140547-small.jpg",
-  "gallery_69339_20230516140552-small.jpg",
-  "gallery_69340_20230516140556-small.jpg",
-  "gallery_69327_20230516140504-small.jpg",
-  "gallery_69326_20230516140501-small.jpg",
-  "gallery_69329_20230516140511-small.jpg",
-  "gallery_69330_20230516140515-small.jpg",
-  "gallery_69331_20230516140519-small.jpg",
-  "gallery_69333_20230516140527-small.jpg",
-  "gallery_69334_20230516140531-small.jpg",
-  "gallery_69332_20230516140523-small.jpg",
+  ["gallery_69328_20230516140508-small.jpg", "Bahlu Fryums & Namkeen (Isha Foods)"],
+  ["gallery_69335_20230516140536-small.jpg", "CeePee The Spice House"],
+  ["gallery_69337_20230516140543-small.jpg", "Chotiwala Namkeen"],
+  ["gallery_69338_20230516140547-small.jpg", "Nikky's"],
+  ["gallery_69339_20230516140552-small.jpg", "New Ganesh Food Products"],
+  ["gallery_69340_20230516140556-small.jpg", "Shivam's Royal"],
+  ["gallery_69327_20230516140504-small.jpg", "Haldiram's"],
+  ["gallery_69326_20230516140501-small.jpg", "Bikanervala"],
+  ["gallery_69329_20230516140511-small.jpg", "Kishlay"],
+  ["gallery_69330_20230516140515-small.jpg", "Miraj Group"],
+  ["gallery_69331_20230516140519-small.jpg", "Priniti"],
+  ["gallery_69333_20230516140527-small.jpg", "Zydus"],
+  ["gallery_69334_20230516140531-small.jpg", "Ashok"],
+  ["gallery_69332_20230516140523-small.jpg", "Red Rose Chilli Powder"],
 ];
 
 const sectionTitle = "font-heading text-[25px] leading-[1.5] font-bold md:text-[40px]";
@@ -186,12 +191,15 @@ export default function Home() {
       <section className="p-2.5 md:px-[120px] md:pt-0 md:pb-[50px]">
         <div className="p-2.5">
           <div className="relative text-center">
-            <div className="absolute bottom-0 hidden w-full text-[60px] leading-none font-semibold text-[rgba(156,156,156,0.12)] uppercase min-[960px]:block">
-              Reliable Industrial Solutions You Can Trust
+            <div
+              aria-hidden="true"
+              className="absolute bottom-0 hidden w-full text-[60px] leading-none font-semibold text-[rgba(156,156,156,0.12)] uppercase min-[960px]:block"
+            >
+              Food Processing Machinery Solutions
             </div>
             <div className="relative z-[1] inline-flex text-[20px] leading-none text-brand md:text-[25px]">Our Core Services</div>
             <h2 className="relative z-[1] font-heading text-[25px] leading-[1.3em] font-semibold text-heading md:text-[35px] md:leading-[1.5]">
-              Reliable Food Processing Solutions You Can Trust
+              Our Food Processing Machinery Solutions
             </h2>
           </div>
           <div className="mt-5 pt-[30px]">
@@ -223,9 +231,9 @@ export default function Home() {
               arrows
               arrowClass="hidden text-[#4B4B4B] transition-colors hover:text-[#DF8528] lg:block"
             >
-              {clientLogos.map((file) => (
+              {clientLogos.map(([file, brand]) => (
                 <div key={file} className="flex h-[120px] items-center justify-center rounded-[10px] bg-white p-5">
-                  <Image src={`/images/${file}`} alt="Client logo" width={350} height={350} className="h-full w-full object-contain" />
+                  <Image src={`/images/${file}`} alt={`${brand} - Safcon client`} width={350} height={350} className="h-full w-full object-contain" />
                 </div>
               ))}
             </Carousel>
@@ -295,6 +303,9 @@ export default function Home() {
       {/* FAQ */}
       <section className="mx-auto max-w-[1140px]">
         <div className="p-2.5">
+          <h2 className="mb-5 text-center font-heading text-[25px] leading-[1.3em] font-semibold text-heading md:text-[35px] md:leading-[1.5]">
+            {faqsTitle}
+          </h2>
           <Faq items={faqs} />
         </div>
       </section>
