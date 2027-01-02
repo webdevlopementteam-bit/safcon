@@ -1,6 +1,12 @@
 // Live domain — used for canonical URLs, sitemap, robots.txt and llms.txt
 export const siteUrl = "https://www.safconfoodmachine.com";
 
+// Google Analytics 4 measurement ID
+export const gaId = "G-5P6HJYFRMP";
+
+// Google Tag Manager container ID
+export const gtmId = "GTM-N9G2FS65";
+
 // Web3Forms public access key (contact + popup forms). Submissions are emailed to the account owner.
 export const web3formsKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "894ce2a8-951f-44d3-acab-6dd49faa4e53";
 
